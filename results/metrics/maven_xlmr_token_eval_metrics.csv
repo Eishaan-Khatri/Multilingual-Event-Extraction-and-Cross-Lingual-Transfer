@@ -1,0 +1,2 @@
+model,precision,recall,f1,train_sentences,valid_sentences
+MAVEN XLM-R Token Classifier,0.712810584059374,0.8133284241531664,0.7597592433361994,5000,1200

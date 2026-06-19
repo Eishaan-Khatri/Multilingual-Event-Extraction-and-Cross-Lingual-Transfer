@@ -1,0 +1,2 @@
+probe,sentences,precision,recall,f1,note
+Hindi event trigger zero-shot probe,20,0.9090909090909091,0.6382978723404256,0.75,Small manually labeled Hindi probe; not a full benchmark.

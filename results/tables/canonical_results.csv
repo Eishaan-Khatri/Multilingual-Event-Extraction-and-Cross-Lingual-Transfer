@@ -1,0 +1,8 @@
+component,dataset,model,metric,score,secondary,status,scope
+Event trigger extraction,MAVEN,XLM-R token classifier,F1,0.7598,"precision=0.7128; recall=0.8133",completed,"5,000 train sentences; 1,200 validation sentences"
+Temporal relation extraction,MATRES,TF-IDF + Logistic Regression,Macro-F1,0.3430,accuracy=0.5400,completed,"modeling report baseline"
+Temporal relation extraction,MATRES,XLM-R sequence classifier,Macro-F1,0.3202,"accuracy=0.5974; weighted_f1=0.5399",completed_weak_minority_labels,"fine-tuned 3 epochs"
+Temporal relation extraction,MATRES,FLAN-T5-small zero-shot,Macro-F1,0.1078,accuracy=0.2750,completed_sample_only,"120 sampled rows"
+Hindi event transfer,Hindi manual probe,MAVEN-trained XLM-R zero-shot,F1,0.7500,"precision=0.9091; recall=0.6383",small_probe_only,"20 examples"
+Hindi temporal transfer,Hindi manual probe,unavailable,Macro-F1,,not_completed,incomplete,"do not claim benchmark"
+

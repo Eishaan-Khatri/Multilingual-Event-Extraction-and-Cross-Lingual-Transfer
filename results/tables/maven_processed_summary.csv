@@ -1,0 +1,4 @@
+file,split,processed_docs,docs_with_events,total_event_mentions,avg_tokens_per_doc,avg_events_per_doc
+test.jsonl,test,800,0,0,286.19,0.0
+train.jsonl,train,2913,2913,77993,285.68,26.77
+valid.jsonl,valid,710,710,18904,288.11,26.63

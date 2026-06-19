@@ -1,0 +1,3 @@
+split,rows,label_counts
+train_timebank_aquaint,12740,"{'BEFORE': np.int64(6462), 'AFTER': np.int64(4307), 'VAGUE': np.int64(1531), 'SIMULTANEOUS': np.int64(440)}"
+test_platinum,837,"{'BEFORE': np.int64(424), 'AFTER': np.int64(269), 'VAGUE': np.int64(113), 'SIMULTANEOUS': np.int64(31)}"

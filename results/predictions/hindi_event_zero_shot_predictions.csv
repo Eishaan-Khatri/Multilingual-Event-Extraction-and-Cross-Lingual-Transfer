@@ -1,0 +1,21 @@
+id,text,tokens,gold_bio,pred_bio
+hi_event_000,दिल्ली में भारी बारिश के बाद स्कूल बंद किए गए ।,दिल्ली में भारी बारिश के बाद स्कूल बंद किए गए ।,O O O B-EVENT O O O B-EVENT O O O,O O O O O O O B-EVENT O O O
+hi_event_001,सरकार ने नई नीति की घोषणा की ।,सरकार ने नई नीति की घोषणा की ।,O O O O O B-EVENT O O,O O O O O B-EVENT O O
+hi_event_002,भूकंप के बाद राहत अभियान शुरू हुआ ।,भूकंप के बाद राहत अभियान शुरू हुआ ।,B-EVENT O O O O B-EVENT O O,O O O O O B-EVENT O O
+hi_event_003,मतदान के बाद मतगणना शुरू हुई ।,मतदान के बाद मतगणना शुरू हुई ।,B-EVENT O O B-EVENT B-EVENT O O,B-EVENT O O O B-EVENT O O
+hi_event_004,आग लगने के बाद इमारत खाली कराई गई ।,आग लगने के बाद इमारत खाली कराई गई ।,B-EVENT O O O O B-EVENT O O O,O O O O O B-EVENT B-EVENT O O
+hi_event_005,सीमा पर झड़प हुई और गोलाबारी शुरू हुई ।,सीमा पर झड़प हुई और गोलाबारी शुरू हुई ।,O O B-EVENT O O B-EVENT B-EVENT O O,O O B-EVENT O O O B-EVENT O O
+hi_event_006,बैठक के दौरान समझौते पर हस्ताक्षर हुए ।,बैठक के दौरान समझौते पर हस्ताक्षर हुए ।,B-EVENT O O B-EVENT O B-EVENT O O,B-EVENT O O O O B-EVENT O O
+hi_event_007,कंपनी ने जांच पूरी की और रिपोर्ट जारी की ।,कंपनी ने जांच पूरी की और रिपोर्ट जारी की ।,O O B-EVENT O O O O B-EVENT O O,O O B-EVENT O O O O B-EVENT O O
+hi_event_008,वकीलों की हड़ताल के कारण सुनवाई टाल दी गई ।,वकीलों की हड़ताल के कारण सुनवाई टाल दी गई ।,O O B-EVENT O O B-EVENT B-EVENT O O O,O O O O O O B-EVENT O O O
+hi_event_009,टीम ने अभ्यास किया और फिर मैच जीता ।,टीम ने अभ्यास किया और फिर मैच जीता ।,O O B-EVENT O O O B-EVENT B-EVENT O,O O O O O O B-EVENT B-EVENT O
+hi_event_010,दुर्घटना के बाद सड़क बंद की गई ।,दुर्घटना के बाद सड़क बंद की गई ।,B-EVENT O O O B-EVENT O O O,B-EVENT O O O B-EVENT O O O
+hi_event_011,मंत्री ने इस्तीफा दिया और बाद में जांच शुरू हुई ।,मंत्री ने इस्तीफा दिया और बाद में जांच शुरू हुई ।,O O B-EVENT O O O O B-EVENT B-EVENT O O,O O B-EVENT B-EVENT O O O B-EVENT B-EVENT O O
+hi_event_012,धमाके के तुरंत बाद सुरक्षा बल पहुंचे ।,धमाके के तुरंत बाद सुरक्षा बल पहुंचे ।,B-EVENT O O O O O B-EVENT O,B-EVENT O O O O O B-EVENT O
+hi_event_013,रेलवे ने मरम्मत पूरी की और सेवा बहाल की ।,रेलवे ने मरम्मत पूरी की और सेवा बहाल की ।,O O B-EVENT O O O O B-EVENT O O,O O O O O O O O O O
+hi_event_014,पुलिस ने छापा मारा और कई लोग गिरफ्तार हुए ।,पुलिस ने छापा मारा और कई लोग गिरफ्तार हुए ।,O O B-EVENT O O O O B-EVENT O O,O O B-EVENT O O O O B-EVENT O O
+hi_event_015,बाढ़ के दौरान कई गांव खाली कराए गए ।,बाढ़ के दौरान कई गांव खाली कराए गए ।,B-EVENT O O O O B-EVENT O O O,O O O O O B-EVENT O O O
+hi_event_016,अधिकारियों ने तूफान से पहले चेतावनी जारी की ।,अधिकारियों ने तूफान से पहले चेतावनी जारी की ।,O O B-EVENT O O B-EVENT B-EVENT O O,O O O O O O B-EVENT O O
+hi_event_017,लंबी बातचीत के बाद समझौता हुआ ।,लंबी बातचीत के बाद समझौता हुआ ।,O B-EVENT O O B-EVENT O O,O O O O B-EVENT O O
+hi_event_018,टीका अभियान शुरू हुआ और मामलों में गिरावट आई ।,टीका अभियान शुरू हुआ और मामलों में गिरावट आई ।,O B-EVENT B-EVENT O O O O B-EVENT O O,O O B-EVENT O O O O B-EVENT B-EVENT O
+hi_event_019,रिपोर्ट प्रकाशित हुई लेकिन घटना कब हुई यह स्पष्ट नहीं था ।,रिपोर्ट प्रकाशित हुई लेकिन घटना कब हुई यह स्पष्ट नहीं था ।,O B-EVENT O O B-EVENT O O O O O O O,O B-EVENT O O O O O O O O O O

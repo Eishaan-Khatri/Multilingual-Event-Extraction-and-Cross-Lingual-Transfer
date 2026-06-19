@@ -1,0 +1,3 @@
+split,sentences_used,available_sentences,event_tokens
+train,5000,32431,12572
+valid,1200,8042,2809

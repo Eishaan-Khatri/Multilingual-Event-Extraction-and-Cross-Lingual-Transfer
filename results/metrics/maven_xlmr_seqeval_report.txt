@@ -1,0 +1,7 @@
+              precision    recall  f1-score   support
+
+       EVENT     0.7128    0.8133    0.7598      2716
+
+   micro avg     0.7128    0.8133    0.7598      2716
+   macro avg     0.7128    0.8133    0.7598      2716
+weighted avg     0.7128    0.8133    0.7598      2716
