@@ -1,98 +1,219 @@
-# Cross-Lingual Event and Temporal-Relation Extraction from News
+# Multilingual Event Extraction and Cross-Lingual Transfer
 
-This repository contains a compact NLP project for event-trigger extraction and temporal-relation extraction from news text.
+What if a model could read a sentence and point to the words where something actually happened? This project is a compact NLP lab for that idea: extract events, compare event-pair relations, and test how much of the behavior carries over to Hindi without training on Hindi.
 
-The project uses real benchmark data where available:
+Think of a sentence like:
 
-- MAVEN for event-trigger extraction.
-- MATRES for temporal-relation classification.
-- XLM-R as the multilingual transformer baseline.
-- TF-IDF + Logistic Regression as a classical temporal-relation baseline.
-- A small manually curated Hindi probe for zero-shot transfer analysis.
+> The minister resigned after the protests began.
 
-This is not a full multilingual temporal knowledge graph, not a released language model, and not a Geo-PolitiLM implementation.
+A human quickly spots two events: `resigned` and `protests began`. We also understand that the protests came first. This repo explores how far simple, reproducible baselines can go on that kind of structure.
 
-## Tasks
+## What This Project Does
 
-1. Event trigger extraction
-   - Input: news sentence.
-   - Output: BIO tags for event triggers.
-   - Labels: `O`, `B-EVENT`, `I-EVENT`.
+This repo has three main parts.
 
-2. Temporal relation classification
-   - Input: event pair.
-   - Output: relation between the events.
-   - Labels: `BEFORE`, `AFTER`, `SIMULTANEOUS`, `VAGUE`.
+**1. Event extraction**
 
-3. Graph consistency analysis
-   - Converts temporal predictions into directed graph edges.
-   - Checks cycles and applies simple repair for inconsistent temporal graphs.
+The model reads text and marks event-trigger words. For example, in `The earthquake damaged several buildings`, words like `earthquake` and `damaged` may be event triggers.
 
-4. Hindi zero-shot probe
-   - Uses English-trained models on small Hindi examples.
-   - This is a probe, not a full Hindi benchmark.
+I used **MAVEN** for this part and fine-tuned `xlm-roberta-base` as a token classifier with BIO labels:
 
-## Canonical Saved Results
+- `O`: not an event trigger
+- `B-EVENT`: start of an event trigger
+- `I-EVENT`: continuation of a multi-word event trigger
 
-| Component | Dataset | Model | Metric | Score | Notes |
-|---|---|---:|---:|---:|---|
-| Event trigger extraction | MAVEN | XLM-R token classifier | F1 | 0.7598 | 5,000 train sentences, 1,200 validation sentences |
-| Temporal relation extraction | MATRES | TF-IDF + LR | Macro-F1 | 0.3430 | classical baseline from modeling report |
-| Temporal relation extraction | MATRES | XLM-R sequence classifier | Macro-F1 | 0.3202 | fine-tuned for 3 epochs; weak on minority labels |
-| Temporal relation extraction | MATRES | FLAN-T5-small zero-shot | Macro-F1 | 0.1078 | 120-sample prompt baseline |
-| Hindi event transfer | Manual Hindi probe | MAVEN-trained XLM-R | F1 | 0.7500 | 20 examples only |
-| Hindi temporal transfer | Manual Hindi probe | unavailable | Macro-F1 | NA | not completed |
+**2. Event-pair relation modeling**
 
-Additional log-only results from an interrupted Colab run are documented in [docs/RUN_AUDIT.md](docs/RUN_AUDIT.md). Those results are useful context, but they are not treated as canonical package evidence because the runtime reset before files were downloaded.
+After finding events, the next question is: how are two events related?
 
-For the full start-to-finish audit, result interpretation, chart inventory, and GitHub-readiness notes, see [docs/COMPLETE_PROJECT_ANALYSIS.md](docs/COMPLETE_PROJECT_ANALYSIS.md).
+For example:
 
-## Main Finding
+> The talks started before the agreement was signed.
 
-MAVEN event-trigger extraction is the strongest part of the project. MATRES temporal-relation extraction is harder. The XLM-R temporal model improves accuracy but still collapses toward majority labels and fails on `SIMULTANEOUS` and `VAGUE`.
+Here, `started` happened before `signed`.
 
-This is the main research-relevant observation:
+I used **MATRES** for this part. The labels are:
 
-> Event trigger extraction transfers reasonably with XLM-R, but temporal relation extraction remains sensitive to label imbalance, event-pair context, and ambiguous relations.
+- `BEFORE`
+- `AFTER`
+- `SIMULTANEOUS`
+- `VAGUE`
 
-## Repository Structure
+The hard part is that real text is messy. Some event pairs are obvious. Others are vague even for people.
+
+**3. Cross-lingual transfer probe**
+
+I also added a small Hindi probe with 20 manually curated examples. This is not a full Hindi benchmark. It is a quick check: if an XLM-R model learns event triggers from English-heavy data, does it catch some Hindi event triggers too?
+
+That small test is best described as **zero-shot Hindi transfer**, not few-shot learning.
+
+## Why This Is Interesting
+
+Most NLP demos stop at "the model predicted a label." That is useful, but not enough.
+
+This project also asks:
+
+- Did the model only learn the majority classes?
+- Which labels failed?
+- Do simple baselines beat a transformer on some parts?
+- Can event-pair predictions form a consistent graph?
+- What happens when we test on a small Hindi set?
+
+The answer is mixed, which is the honest part of the project. Event extraction worked reasonably well. Event-pair relation modeling was much harder, especially for smaller labels like `SIMULTANEOUS` and `VAGUE`.
+
+## Datasets
+
+| Dataset | Used For | Notes |
+|---|---|---|
+| MAVEN | Event-trigger extraction | Converted to sentence-level BIO tags |
+| MATRES | Event-pair relation classification | Labels: `BEFORE`, `AFTER`, `SIMULTANEOUS`, `VAGUE` |
+| Hindi probe | Small cross-lingual transfer check | 20 manually curated examples |
+
+Raw datasets are not stored in this repo. The repo keeps the cleaned reports, metrics, predictions, and figures needed to understand the work.
+
+## Models And Baselines
+
+| Part | Model | What It Does |
+|---|---|---|
+| Event extraction | `xlm-roberta-base` token classifier | Finds event-trigger tokens |
+| Event-pair relations | TF-IDF + Logistic Regression | Classical baseline |
+| Event-pair relations | `xlm-roberta-base` sequence classifier | Transformer baseline |
+| Event-pair relations | `google/flan-t5-small` | Small zero-shot prompt baseline |
+| Hindi probe | MAVEN-trained XLM-R | Zero-shot event trigger transfer |
+
+The project is not trying to claim a new language model. It is a baseline-and-analysis project with saved outputs.
+
+## Results
+
+These are the canonical saved results in this repo.
+
+| Component | Model | Main Metric | Score | Notes |
+|---|---|---:|---:|---|
+| Event extraction | XLM-R token classifier | F1 | 0.7598 | 5,000 train sentences, 1,200 validation sentences |
+| Event-pair relations | TF-IDF + Logistic Regression | Macro-F1 | 0.3430 | Classical baseline |
+| Event-pair relations | XLM-R sequence classifier | Macro-F1 | 0.3202 | Better accuracy, weak minority labels |
+| Event-pair relations | FLAN-T5-small zero-shot | Macro-F1 | 0.1078 | 120-row sample |
+| Hindi event probe | XLM-R zero-shot | F1 | 0.7500 | 20 examples only |
+
+The event extraction result is the strongest one. The relation model is where the project gets more interesting: XLM-R reached higher accuracy, but macro-F1 exposed a problem. It learned `BEFORE` and `AFTER` much better than `SIMULTANEOUS` and `VAGUE`.
+
+That matters because accuracy can hide failure. If most examples are `BEFORE` or `AFTER`, a model can look decent while still missing the rare labels.
+
+## Graph Consistency Check
+
+Event-pair predictions can be turned into graph edges.
+
+Example:
+
+- `A BEFORE B` becomes `A -> B`
+- `A AFTER B` becomes `B -> A`
+
+Once you have a graph, you can check whether it contradicts itself. A cycle can mean the predictions are inconsistent, like saying:
+
+> A happened before B, B happened before C, and C happened before A.
+
+That loop makes no sense as a strict time order.
+
+Saved graph check:
+
+| Cycles Before Repair | Cycles After Repair |
+|---:|---:|
+| 20 | 0 |
+
+This does not prove the graph is correct. It only shows that structural checks can catch and clean up obvious inconsistencies.
+
+## Figures
+
+The repo includes saved charts from the run:
+
+- `outputs/figures/final_scoreboard.png`
+- `outputs/figures/maven_xlmr_event_trigger_metrics.png`
+- `outputs/figures/maven_top20_event_types.png`
+- `outputs/figures/matres_xlmr_confusion_matrix.png`
+- `outputs/figures/matres_tfidf_logreg_confusion_matrix.png`
+- `outputs/figures/matres_xlmr_pred_graph.png`
+- `outputs/figures/graph_consistency_before_after.png`
+
+Quick previews:
+
+![Final scoreboard](outputs/figures/final_scoreboard.png)
+
+![MAVEN event trigger metrics](outputs/figures/maven_xlmr_event_trigger_metrics.png)
+
+![XLM-R relation confusion matrix](outputs/figures/matres_xlmr_confusion_matrix.png)
+
+![Graph consistency before and after repair](outputs/figures/graph_consistency_before_after.png)
+
+## Repository Map
 
 ```text
 docs/
-  COMPLETE_PROJECT_ANALYSIS.md
-  PROJECT_REPORT.md
-  RUN_AUDIT.md
-  CLAIM_BOUNDARY.md
-  CV_POINTS.md
+  COMPLETE_PROJECT_ANALYSIS.md   # full audit and interpretation
+  PROJECT_REPORT.md              # shorter technical report
+  RUN_AUDIT.md                   # what came from each run
+  CLAIM_BOUNDARY.md              # safe vs unsafe claims
+  CV_POINTS.md                   # resume-safe bullets
 
 results/
-  metrics/
-  predictions/
-  tables/
+  metrics/                       # model scores and reports
+  predictions/                   # saved prediction samples
+  tables/                        # summaries and comparison tables
 
 outputs/
-  figures/
+  figures/                       # charts and graph images
 
 scripts/
-  README.md
+  verify_artifacts.py            # simple artifact checker
 
 data/
-  README.md
+  README.md                      # dataset notes; raw data not included
 ```
 
-Raw MAVEN/MATRES data, cloned external repositories, model checkpoints, and Colab zips are intentionally not included in this GitHub-ready package.
+## How To Read This Repo
 
-## Safe CV Bullet
+If you only have 5 minutes:
 
-Fine-tuned XLM-R for event-trigger extraction on MAVEN and evaluated MATRES temporal-relation baselines with TF-IDF, XLM-R, prediction-level error analysis, graph-consistency checks, and a small Hindi zero-shot event-transfer probe.
+1. Start with this README.
+2. Open `results/tables/canonical_results.csv`.
+3. Look at `outputs/figures/matres_xlmr_confusion_matrix.png`.
+4. Read `docs/CLAIM_BOUNDARY.md`.
 
-## Unsafe Claims
+If you want the full story:
 
-Do not claim:
+1. Read `docs/COMPLETE_PROJECT_ANALYSIS.md`.
+2. Check the prediction samples in `results/predictions/`.
+3. Compare the model reports in `results/metrics/`.
+4. Look at the graph figures in `outputs/figures/`.
 
-- full multilingual temporal knowledge graph,
-- Geo-PolitiLM model,
-- production geopolitical reasoning system,
-- state-of-the-art temporal reasoning,
-- solved Hindi temporal-relation extraction,
-- full Hindi benchmark.
+## What I Would Improve Next
+
+The obvious next step is not "use a bigger model." The first fix should be better supervision and better inputs.
+
+I would improve this by:
+
+- adding event markers around the two target events
+- using more sentence context for event-pair classification
+- adding class-weighted loss or focal loss for rare labels
+- expanding the Hindi probe beyond 20 examples
+- saving a clean rerun of the stronger MATRES experiment
+- adding a simple notebook that recreates the main tables and figures
+
+## What This Is Not
+
+This repo is not:
+
+- a full multilingual event database
+- a deployed event intelligence system
+- a new small language model
+- a state-of-the-art benchmark result
+- a full Hindi event extraction benchmark
+
+It is a small, honest research-engineering project with real datasets, real baselines, saved artifacts, and clear failure cases.
+
+## Why I Built This
+
+I wanted a project that goes a bit deeper than "fine-tune a transformer and print accuracy." Event extraction is useful on its own, but event relations make the problem more realistic: text is full of things that happen before, after, during, or vaguely around other things.
+
+The project also forced a useful lesson. A model can look fine on accuracy and still fail where the task is hardest. That is why the repo keeps the confusion matrices, per-label reports, graph checks, and claim boundaries alongside the headline scores.
+
+That is the part I care about most: not just getting a number, but understanding what the number is hiding.
